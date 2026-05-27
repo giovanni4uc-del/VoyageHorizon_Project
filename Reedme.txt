@@ -1,0 +1,36 @@
+# 🌍 Voyage Horizon Travel: Enterprise Operations Dashboard
+
+## 📌 Project Overview
+This project is an enterprise-grade Power BI dashboard designed for a simulated global travel agency and BPO (Business Process Outsourcing) provider. The goal was to create a comprehensive "Single Pane of Glass" for operations directors to monitor everything from high-level corporate revenue to granular, agent-level call center performance across global hubs (including Cairo, Manila, London, and Bogota).
+
+## 🛠️ Tech Stack & Skills Demonstrated
+* **Data Generation:** Python (`pandas`, `numpy`) used to synthesize a highly relational, 20-table dataset simulating complex business logic.
+* **Data Modeling:** Built a robust Star/Snowflake hybrid schema to handle one-to-many relationships across millions of simulated data points without breaking filter context.
+* **DAX & Calculation Groups:** Wrote advanced DAX measures for Time Intelligence, Profit Margins, and Net Promoter Score (NPS). Engineered a Calculation Group to solve the "Ambiguous Path" challenge for active vs. inactive date relationships.
+* **UI/UX Design:** Implemented an intuitive, corporate-branded navigation system, dynamic slicers, and strategic data storytelling techniques (avoiding "rainbow charts" in favor of semantic highlighting).
+
+## 📊 Dashboard Architecture (4-Page Report)
+
+### 1. Executive Summary
+Designed for the C-Suite, providing an immediate health check of the business.
+* **Key Metrics:** Total Revenue, Margin Profit, Total Bookings, and NPS Score.
+* **Highlights:** Year-over-Year revenue trends rolled up to the monthly level to filter out statistical noise, and a macro-view of revenue by global location.
+
+### 2. Global Distribution Map
+A geographic breakdown of sales performance.
+* **Highlights:** Interactive mapping visualizing total bookings by customer origin, proving which regions are driving the highest volume.
+
+### 3. Customer & Agent Operations (BPO View)
+Designed for Call Center Managers to evaluate team performance and customer satisfaction.
+* **Key Metrics:** Average Handle Time (AHT) vs. Customer Satisfaction (CSAT) score matrix.
+* **Highlights:** Identifies agents who are rushing calls versus those providing quality service. Correlates specific call resolution statuses (FCR, Escalated, Dropped) with subsequent survey scores.
+
+### 4. Product & Churn Analysis
+A deep dive into holiday package profitability and cancellation drivers.
+* **Highlights:** Features a Decomposition Tree for root-cause analysis of revenue (Region -> Country -> Package). 
+* **Advanced Feature:** Successfully managed an **Ambiguous Path** data model. Trips contain a `BookingDate`, `FlightDepartureDate`, and `ReturnDate`. A custom Calculation Group allows the user to dynamically toggle which date relationship is active on the visual canvas.
+
+## 🚀 How to Use This Repository
+1. The raw synthesized data (20 CSV files) is located in the `VoyageHorizon_Data` folder.
+2. The Python script used to generate this data is included as `data_generator.py`.
+3. Download the `Voyage_Horizon_Enterprise.pbix` file and open it in Power BI Desktop to interact with the fully functional dashboard.
